@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 600" width="1160" height="600" font-family="'Inter','Segoe UI',system-ui,sans-serif">
+  <rect width="1160" height="600" fill="#ffffff"/>
+  <text x="40" y="44" font-size="21" font-weight="700" fill="#12151c">A price change crosses five links before it reaches the shelf</text>
+  <text x="40" y="70" font-size="13.5" fill="#5b6472">How far the problem spreads tells you which link broke &#8212; start with the scope, not the label in your hand</text>
+
+  <!-- chain -->
+  <g font-size="14.5" font-weight="700" text-anchor="middle">
+    <rect x="40" y="104" width="196" height="64" rx="10" fill="#eef3ff" stroke="#c9d8ff"/>
+    <text x="138" y="132" fill="#2f5fe0">1 &#183; Price source</text>
+    <text x="138" y="152" font-size="11.5" font-weight="400" fill="#5b6472">POS / ERP / file feed</text>
+
+    <rect x="264" y="104" width="196" height="64" rx="10" fill="#eef3ff" stroke="#c9d8ff"/>
+    <text x="362" y="132" fill="#2f5fe0">2 &#183; ESL server</text>
+    <text x="362" y="152" font-size="11.5" font-weight="400" fill="#5b6472">cloud or on-premise</text>
+
+    <rect x="488" y="104" width="196" height="64" rx="10" fill="#fff4e6" stroke="#f0d3a6"/>
+    <text x="586" y="132" fill="#b4700f">3 &#183; Store network</text>
+    <text x="586" y="152" font-size="11.5" font-weight="400" fill="#5b6472">LAN, IP, firewall</text>
+
+    <rect x="712" y="104" width="196" height="64" rx="10" fill="#fff4e6" stroke="#f0d3a6"/>
+    <text x="810" y="132" fill="#b4700f">4 &#183; Gateway</text>
+    <text x="810" y="152" font-size="11.5" font-weight="400" fill="#5b6472">access point / base station</text>
+
+    <rect x="936" y="104" width="184" height="64" rx="10" fill="#eaf6f0" stroke="#bcdfcd"/>
+    <text x="1028" y="132" fill="#1d7a4c">5 &#183; Radio + label</text>
+    <text x="1028" y="152" font-size="11.5" font-weight="400" fill="#5b6472">signal, battery, panel</text>
+  </g>
+  <g stroke="#9aa3b2" stroke-width="2" fill="#9aa3b2">
+    <line x1="238" y1="136" x2="258" y2="136"/><path d="M258 131 L264 136 L258 141 Z"/>
+    <line x1="462" y1="136" x2="482" y2="136"/><path d="M482 131 L488 136 L482 141 Z"/>
+    <line x1="686" y1="136" x2="706" y2="136"/><path d="M706 131 L712 136 L706 141 Z"/>
+    <line x1="910" y1="136" x2="930" y2="136"/><path d="M930 131 L936 136 L930 141 Z"/>
+  </g>
+
+  <!-- scope rows -->
+  <g font-size="12.5" fill="#12151c">
+    <text x="40" y="214" font-size="12" font-weight="700" fill="#5b6472" letter-spacing=".06em">WHAT YOU SEE</text>
+    <text x="300" y="214" font-size="12" font-weight="700" fill="#5b6472" letter-spacing=".06em">WHERE THE BREAK USUALLY IS</text>
+    <text x="760" y="214" font-size="12" font-weight="700" fill="#5b6472" letter-spacing=".06em">FIRST CHECK</text>
+
+    <rect x="40" y="228" width="1080" height="64" rx="8" fill="#f6f7fa"/>
+    <text x="56" y="256" font-weight="700">One label, or a few</text>
+    <text x="56" y="276" font-size="11.5" fill="#5b6472">scattered across the store</text>
+    <rect x="300" y="244" width="184" height="32" rx="6" fill="#eaf6f0" stroke="#bcdfcd"/>
+    <text x="392" y="265" text-anchor="middle" fill="#1d7a4c" font-weight="650">5 &#183; Radio + label</text>
+    <text x="760" y="256">Last-seen time, battery status,</text>
+    <text x="760" y="276">binding, what is in front of it</text>
+
+    <rect x="40" y="300" width="1080" height="64" rx="8" fill="#f6f7fa"/>
+    <text x="56" y="328" font-weight="700">One aisle or zone</text>
+    <text x="56" y="348" font-size="11.5" fill="#5b6472">labels near each other</text>
+    <rect x="300" y="316" width="184" height="32" rx="6" fill="#fff4e6" stroke="#f0d3a6"/>
+    <text x="392" y="337" text-anchor="middle" fill="#b4700f" font-weight="650">4 &#183; Gateway</text>
+    <rect x="494" y="316" width="184" height="32" rx="6" fill="#eaf6f0" stroke="#bcdfcd"/>
+    <text x="586" y="337" text-anchor="middle" fill="#1d7a4c" font-weight="650">5 &#183; Radio</text>
+    <text x="760" y="328">Status of the gateway serving that</text>
+    <text x="760" y="348">zone; anything new on the shelves</text>
+
+    <rect x="40" y="372" width="1080" height="64" rx="8" fill="#f6f7fa"/>
+    <text x="56" y="400" font-weight="700">Every label in one store</text>
+    <text x="56" y="420" font-size="11.5" fill="#5b6472">other stores are fine</text>
+    <rect x="300" y="388" width="184" height="32" rx="6" fill="#fff4e6" stroke="#f0d3a6"/>
+    <text x="392" y="409" text-anchor="middle" fill="#b4700f" font-weight="650">3 &#183; Store network</text>
+    <rect x="494" y="388" width="184" height="32" rx="6" fill="#fff4e6" stroke="#f0d3a6"/>
+    <text x="586" y="409" text-anchor="middle" fill="#b4700f" font-weight="650">4 &#183; Gateway</text>
+    <text x="760" y="400">Did the IP address, router, firewall</text>
+    <text x="760" y="420">or power change recently?</text>
+
+    <rect x="40" y="444" width="1080" height="64" rx="8" fill="#f6f7fa"/>
+    <text x="56" y="472" font-weight="700">Every store at once</text>
+    <text x="56" y="492" font-size="11.5" fill="#5b6472">or prices change nowhere</text>
+    <rect x="300" y="460" width="184" height="32" rx="6" fill="#eef3ff" stroke="#c9d8ff"/>
+    <text x="392" y="481" text-anchor="middle" fill="#2f5fe0" font-weight="650">2 &#183; ESL server</text>
+    <rect x="494" y="460" width="184" height="32" rx="6" fill="#eef3ff" stroke="#c9d8ff"/>
+    <text x="586" y="481" text-anchor="middle" fill="#2f5fe0" font-weight="650">1 &#183; Price source</text>
+    <text x="760" y="472">Is the server reachable? Are price</text>
+    <text x="760" y="492">changes arriving in its update queue?</text>
+  </g>
+
+  <text x="40" y="552" font-size="12" fill="#5b6472">Labels that are online but show the wrong price are a different fault: the chain works, the data is wrong. Check the price source first.</text>
+  <text x="40" y="576" font-size="11" fill="#9aa3b2">Diagram: AiESL Research</text>
+</svg>

@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/brand/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<title>ESL Troubleshooting: Offline Tags &amp; Gateways Not Updating | AiESL</title>
+<meta name="description" content="Electronic shelf labels offline or not updating? Find the broken link in minutes: one label, one aisle, one store or every store, with checks for batteries, gateways, IP addresses, firewalls and servers.">
+<meta name="keywords" content="esl troubleshooting, esl not updating, esl offline, esl gateway offline, electronic shelf label not updating, esl access point offline">
+<link rel="canonical" href="https://www.aiesl.com/esl-troubleshooting-offline-tags.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ESL Troubleshooting: Offline Tags, Frozen Screens and Unreachable Gateways">
+<meta property="og:description" content="One label, one aisle, one store or every store: how far the problem spreads tells you which link broke. Checks for batteries, gateways, IP addresses, firewalls and servers.">
+<meta property="og:image" content="https://www.aiesl.com/assets/blog/esl-troubleshooting-fault-chain.svg">
+<meta property="og:url" content="https://www.aiesl.com/esl-troubleshooting-offline-tags.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="platform.css">
+<link rel="stylesheet" href="buney-control.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"ESL Troubleshooting: Offline Tags, Frozen Screens and Unreachable Gateways","description":"Electronic shelf labels offline or not updating? Find the broken link in minutes: one label, one aisle, one store or every store, with checks for batteries, gateways, IP addresses, firewalls and servers.","datePublished":"2026-10-22","dateModified":"2026-10-22","author":{"@type":"Organization","name":"AiESL"},"publisher":{"@type":"Organization","name":"AiESL"},"image":"https://www.aiesl.com/assets/blog/esl-troubleshooting-fault-chain.svg","mainEntityOfPage":"https://www.aiesl.com/esl-troubleshooting-offline-tags.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.aiesl.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://www.aiesl.com/blog.html"},{"@type":"ListItem","position":3,"name":"ESL Troubleshooting","item":"https://www.aiesl.com/esl-troubleshooting-offline-tags.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why are my electronic shelf labels not updating?","acceptedAnswer":{"@type":"Answer","text":"Start with how far the problem spreads. If one or two labels are stuck, the cause is almost always at the label: a weak battery, an obstruction, a lost binding or a damaged panel. If one aisle is stuck, look at the gateway serving that zone. If a whole store is stuck, look at the store network and its gateways. If every store is stuck, or price changes never reach any label, look at the ESL server and the feed from your POS or ERP. The scope tells you which link to test first."}},{"@type":"Question","name":"How do I find out which ESL tags are offline?","acceptedAnswer":{"@type":"Answer","text":"Use the management console rather than walking the aisles. An ESL system should be able to list every label with its online status and the last time it reported to a gateway, and let you filter or export the ones that have not reported recently. Sorting offline labels by gateway or location usually shows straight away whether the problem is scattered, which points to individual labels, or clustered, which points to a gateway or a zone."}},{"@type":"Question","name":"Why does my ESL gateway show as offline?","acceptedAnswer":{"@type":"Answer","text":"A gateway shows offline when the server stops hearing from it. The common causes are loss of power or Ethernet, a changed IP address after a router replacement or DHCP lease change, a firewall rule blocking the ports the gateway uses to reach the server, or a server address that changed after the server was moved. Check power and the network link first, then confirm the gateway's current IP address and whether it can reach the server address it is configured to use."}},{"@type":"Question","name":"What happens if I press the reset button on an ESL gateway?","acceptedAnswer":{"@type":"Answer","text":"On many gateways a reset returns the network settings to factory defaults, which can remove a static IP address or the server address the gateway was configured with. The labels and their bindings are normally held on the server, not the gateway, but the gateway will stay offline until it is configured again. Before resetting, record the current network settings and ask your supplier exactly what that model's reset erases."}},{"@type":"Question","name":"Why is an ESL screen frozen on an old price?","acceptedAnswer":{"@type":"Answer","text":"An e-paper label keeps showing its last image without using power, so a screen that looks normal is not proof that the label is online. A label stuck on an old price has not received or not finished its latest update. Check its last-seen time and battery status in the console, then resend the update. If the panel shows lines, partial images or blank areas after a successful update, the display itself may be damaged and the label should be replaced."}},{"@type":"Question","name":"Do electronic shelf labels go offline after a power cut?","acceptedAnswer":{"@type":"Answer","text":"The labels run on their own batteries and are not affected, but gateways, switches, routers and an on-premise server are. If they restart in the wrong order, or a gateway receives a different IP address when the router comes back, labels can stay offline after power returns. Putting the gateways, the network switch and any on-premise server on a UPS, and giving gateways fixed or reserved IP addresses, prevents most of these incidents."}},{"@type":"Question","name":"Which firewall ports do ESL gateways need?","acceptedAnswer":{"@type":"Answer","text":"It depends on the system, so ask your supplier for the exact list of destination addresses, ports and protocols. Many systems use outbound connections from the gateway to the server. Where MQTT is used, the IANA-registered ports are 1883 for MQTT and 8883 for MQTT over TLS, but suppliers can and do use others. Allow only what is documented, and record it so the rule survives the next firewall change."}}]}</script>
+<style>
+.article-layout{display:grid;grid-template-columns:minmax(0,820px) 270px;gap:52px;align-items:start}
+.article-layout>*{min-width:0}
+.article{width:100%;max-width:100%}
+.article-cover{width:100%}
+.article-cover img{height:auto;object-fit:contain}
+.article-toc{position:sticky;top:96px;background:var(--bg-card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.article-toc b{display:block;font-size:12px;font-family:'JetBrains Mono',monospace;color:var(--blue-hi);letter-spacing:.05em;margin-bottom:12px;text-transform:uppercase}
+.article-toc a{display:block;font-size:13.5px;color:var(--ink-mid);padding:8px 0;border-top:1px solid var(--line-soft)}
+.article-toc a:hover{color:var(--blue-hi)}
+.article-body .answer-box{background:linear-gradient(135deg,rgba(77,124,255,.12),rgba(77,124,255,.03));border:1px solid rgba(77,124,255,.28);border-radius:14px;padding:22px 24px;margin:0 0 28px;color:var(--ink);font-size:18px;line-height:1.7}
+.article-body .answer-box strong{color:var(--ink)}
+.article-body .formula{background:var(--bg-soft);border:1px solid var(--line);border-left:4px solid var(--blue-hi);border-radius:10px;padding:18px 22px;margin:24px 0;font-family:'JetBrains Mono',monospace;font-size:14.5px;line-height:1.8;color:var(--ink);overflow-x:auto}
+.article-body figure{margin:30px 0}
+.article-body figure img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block;background:#f4f5f7}
+.article-body figcaption{font-size:12px;color:var(--ink-dim);text-align:center;margin-top:9px}
+.article-body .source-note{font-size:13px;color:var(--ink-dim);margin-top:-12px}
+.data-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0}
+.data-card{background:var(--bg-card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.data-card .num{font-family:'Instrument Sans',sans-serif;font-size:26px;font-weight:700;color:var(--blue-hi);line-height:1.1}
+.data-card .lbl{font-size:13px;color:var(--ink-mid);margin-top:8px}
+.article-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;margin:28px 0;background:var(--bg-card)}
+.article-table{width:100%;border-collapse:collapse;min-width:680px;font-size:14px}
+.article-table th,.article-table td{padding:14px 16px;text-align:left;vertical-align:top;border-top:1px solid var(--line-soft)}
+.article-table thead th{background:var(--bg-soft);border-top:none;font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.03em;color:var(--ink-dim)}
+.article-table td:first-child{color:var(--ink);font-weight:600}
+.article-body .source-list{padding-left:0;list-style:none;display:grid;gap:10px}
+.article-body .source-list li{display:block}
+.article-body .source-list li:before{display:none}
+@media(max-width:980px){.article-layout{grid-template-columns:1fr}.article-toc{position:static;order:-1}.data-strip{grid-template-columns:1fr}}
+@media(max-width:640px){.article-layout,.article,.article-body,.article-body .answer-box,.article-toc{width:100%;max-width:min(calc(100vw - 40px),350px);min-width:0}.article-body,.article-body *{overflow-wrap:break-word}.article-body .answer-box{font-size:16px}.article-table{min-width:620px}.article-body .formula{font-size:12.5px}.page-hero h1{font-size:32px}.article-meta{gap:7px 10px;font-size:12px}.article-meta span:nth-child(even){display:none}.wrap,.wrap.wide{padding-left:20px;padding-right:20px}.article-cover{max-width:350px}.article-cover img{height:auto}}
+</style>
+</head>
+<body>
+
+<nav data-screen-label="Article — Nav">
+  <div class="wrap wide nav-in">
+    <a href="index.html" class="logo" aria-label="AiESL home"><img src="assets/brand/icon-master.svg" alt="" class="logo-mark" width="40" height="40"><span class="logo-type">Ai<span>ESL</span></span></a>
+    <div class="nav-links">
+      <div class="has-menu"><a href="index.html#platform">Platform &#9662;</a>
+        <div class="nav-menu">
+          <a href="index.html#platform"><b>AI Dynamic Pricing</b><small>Optimize prices at the shelf edge</small></a>
+          <a href="index.html#platform"><b>Shelf Monitoring</b><small>Detect gaps, mismatches, out-of-stocks</small></a>
+          <a href="index.html#platform"><b>Retail Media</b><small>Turn shelf labels into ad surfaces</small></a>
+          <a href="index.html#diff"><b>Open Middleware</b><small>One console, 5+ brand integrations</small></a>
+        </div>
+      </div>
+      <a href="products.html">Products</a>
+      <div class="has-menu"><a href="Industries.html">Industries &#9662;</a>
+        <div class="nav-menu">
+          <a href="industry-supermarket.html"><b>Supermarket &amp; Grocery</b><small>High-density everyday pricing</small></a>
+          <a href="industry-pharmacy.html"><b>Pharmacy &amp; Cosmetics</b><small>Compliance-grade accuracy</small></a>
+          <a href="industry-convenience.html"><b>Convenience</b><small>Fast rollout, low footprint</small></a>
+          <a href="industry-warehouse.html"><b>Warehouse &amp; DC</b><small>Pick-to-light, large displays</small></a>
+        </div>
+      </div>
+      <a href="Cases.html">Customers</a>
+      <div class="has-menu"><a href="Resources.html" class="active">Resources &#9662;</a>
+        <div class="nav-menu">
+          <a href="blog.html"><b>Insights &amp; Blog</b><small>Trends in AI retail pricing</small></a>
+          <a href="esl-roi-calculator.html"><b>ROI Calculator</b><small>Estimate your payback period</small></a>
+          <a href="esl-base-station-coverage-calculator.html"><b>Coverage Planner</b><small>Size your gateway network</small></a>
+        </div>
+      </div>
+      <a href="about.html">About</a>
+      <a href="javascript:void(0)" class="btn btn-primary" onclick="openModal()">Get a Custom Quote</a>
+    </div>
+    <button class="nav-burger" onclick="toggleDrawer()" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="drawer" id="drawer">
+  <button class="drawer-close" onclick="toggleDrawer()" aria-label="Close">&times;</button>
+  <a href="index.html#platform">Platform</a>
+  <a href="products.html">Products</a>
+  <a href="Industries.html">Industries</a>
+  <a href="Cases.html">Customers</a>
+  <a href="Resources.html">Resources</a>
+  <a href="about.html">About</a>
+  <a href="javascript:void(0)" style="color:var(--blue-hi)" onclick="openModal();toggleDrawer()">Get a Custom Quote &rarr;</a>
+</div>
+
+<div class="page-hero" data-screen-label="Article esl-troubleshooting — Hero">
+  <div class="hero-grid"></div>
+  <div class="wrap wide" style="position:relative">
+    <div class="article-hero">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink-dim);margin-bottom:16px"><a href="blog.html" style="color:var(--blue-hi)">Blog</a> / OPERATIONS &amp; SUPPORT</div>
+      <h1>ESL Troubleshooting: Offline Tags, Frozen Screens and Unreachable Gateways</h1>
+      <div class="article-meta">
+        <span>October 22, 2026</span><span>&middot;</span><span>13 min read</span><span>&middot;</span><span>AiESL Research</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap wide"><div class="article-cover reveal"><img src="assets/blog/esl-troubleshooting-fault-chain.svg" alt="Diagram of the five links between a price change and the shelf label, and which link usually breaks when one label, one aisle, one store or every store stops updating" width="1160" height="600"></div></div>
+
+<section data-screen-label="Article esl-troubleshooting — Body">
+  <div class="wrap wide">
+    <div class="article-layout">
+      <article class="article">
+        <div class="article-body">
+          <div class="answer-box"><strong>When electronic shelf labels stop updating, the fastest diagnosis is not the label in front of you &mdash; it is how far the problem spreads.</strong> One or two labels stuck points to the label itself: battery, obstruction, binding or a damaged panel. One aisle points to the gateway serving that zone. A whole store points to the store network &mdash; usually a changed IP address, a firewall rule or a power cut. Every store at once points to the ESL server or the price feed. Check the scope first, then test the one link it implicates.</div>
+
+          <p>A price change travels through five links before it appears on the shelf: your pricing source, the ESL server, the store network, the gateway (also called an access point or base station) and finally the radio link to the label. Any of them can break, and the symptom at the shelf looks the same every time &mdash; an old price that will not change. That is why troubleshooting by walking the aisles and pressing buttons wastes hours. The pattern of what has failed is far more informative than any single failed label.</p>
+          <p>This guide is written for the store operations or IT person who gets the call. It follows the questions we are asked most often by the retailers we support, in the order you should ask them.</p>
+
+          <div class="data-strip">
+            <div class="data-card"><div class="num">5</div><div class="lbl">links between a price change and the shelf. Scope tells you which one broke.</div></div>
+            <div class="data-card"><div class="num">1</div><div class="lbl">question to ask before touching anything: one label, one aisle, one store or every store?</div></div>
+            <div class="data-card"><div class="num">3</div><div class="lbl">events behind most store-wide outages we see: a power cut, a router or IP change, or a server move.</div></div>
+          </div>
+
+          <h2 id="scope">Is it one label, one aisle, one store or every store?</h2>
+          <p><strong>Answer this before you touch any hardware, because it eliminates most of the system in one step.</strong> A fault high in the chain takes everything below it down with it; a fault at the bottom affects only what it touches.</p>
+
+          <div class="article-table-wrap">
+            <table class="article-table">
+              <thead><tr><th>What you see</th><th>Most likely link</th><th>First thing to check</th><th>Section</th></tr></thead>
+              <tbody>
+                <tr><td>One or a few labels, scattered</td><td>The label or its radio path</td><td>Last-seen time, battery status, binding, anything newly in front of it</td><td><a href="#single-label">Single label</a></td></tr>
+                <tr><td>A cluster &mdash; one aisle, one zone, the freezers</td><td>The gateway serving that zone, or a new obstruction</td><td>Status of that gateway; new fixtures, stock or chillers in the area</td><td><a href="#zone">One zone</a></td></tr>
+                <tr><td>Every label in one store; other stores fine</td><td>Store network or the gateways</td><td>Recent power cut, router or switch replacement, IP or firewall change</td><td><a href="#gateway">Gateway offline</a></td></tr>
+                <tr><td>Every store, or prices change nowhere</td><td>ESL server or the price feed</td><td>Server reachable? Are changes arriving in its update queue?</td><td><a href="#server">Server &amp; feed</a></td></tr>
+                <tr><td>Labels online, but showing the wrong price</td><td>The data, not the chain</td><td>Compare the label against the price in your POS or ERP</td><td><a href="#server">Server &amp; feed</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="source-note">Triage order based on our own support experience with retail ESL deployments; it applies to any gateway-based ESL system, not only ours.</p>
+
+          <p>The last row deserves a separate mention. A label that shows a wrong price while reporting online is not a connectivity fault at all. The system delivered exactly what it was sent. That is a data problem upstream &mdash; a wrong field mapping, a stale export or a promotion that ended in one system and not the other &mdash; and no amount of gateway rebooting will fix it.</p>
+
+          <h2 id="find-offline">How do I see which labels are offline?</h2>
+          <p><strong>From the management console, not from the shelf.</strong> Walking the store finds the labels someone happens to notice. The console knows about all of them.</p>
+          <p>Any ESL management system should be able to show, for every label, whether it is online and when it last reported to a gateway, and let you filter or export the ones that have not been heard from recently. If yours cannot, ask your supplier how to get that list &mdash; it is the single most useful view for troubleshooting. Three things to do with it:</p>
+          <ol>
+            <li><span><strong>Group the offline labels by gateway or location.</strong> Scattered across the store means individual labels; clustered under one gateway means that gateway or its zone.</span></li>
+            <li><span><strong>Look at when they went offline.</strong> If dozens dropped at the same minute, something happened at that minute &mdash; a power cut, a network change, a server restart. Ask who changed what.</span></li>
+            <li><span><strong>Compare against yesterday.</strong> A slowly growing offline count over weeks is usually batteries or new obstructions. A sudden jump is an event.</span></li>
+          </ol>
+          <p>Many labels also carry a status LED and NFC. The LED can confirm a label is alive and receiving commands, and a handheld or phone with NFC can read a label&rsquo;s identity on the spot, which is useful when the barcode on the label has been damaged. What each LED pattern means differs by model, so keep the supplier&rsquo;s reference sheet with the store team rather than guessing.</p>
+
+          <h2 id="single-label">Why is a single label not updating?</h2>
+          <p><strong>When only a handful of labels are affected, the network is almost certainly fine and the cause is local to each label.</strong> Work through these in order; the first two account for most cases.</p>
+
+          <div class="article-table-wrap">
+            <table class="article-table">
+              <thead><tr><th>Cause</th><th>Typical sign</th><th>How to confirm</th><th>Fix</th></tr></thead>
+              <tbody>
+                <tr><td>Weak or exhausted battery</td><td>Label goes offline and stays offline; often older labels, or labels that update very often</td><td>Battery status in the console; the label does not respond to an LED or NFC command</td><td>Replace the battery if the model allows it, otherwise the label. See <a href="esl-battery-life.html">ESL battery life</a></td></tr>
+                <tr><td>Radio path blocked</td><td>Was fine, went offline after a re-merchandise, new fixture or stock build-up</td><td>Label responds when you hold it closer to the gateway or move the obstruction</td><td>Move the obstruction, re-position the label, or add coverage for that spot</td></tr>
+                <tr><td>Binding lost or wrong</td><td>Label is online but shows nothing, a default screen, or another product</td><td>Look up the label ID in the console: which product is it bound to?</td><td>Re-bind the label to the correct product and resend</td></tr>
+                <tr><td>Damaged panel</td><td>Lines, partial image or blank areas even after a successful update</td><td>Console shows the update completed but the screen does not match</td><td>Replace the label; the display cannot be repaired in store</td></tr>
+                <tr><td>Firmware mismatch</td><td>A batch of labels from one delivery behaves differently from the rest</td><td>Compare firmware versions in the console</td><td>Ask the supplier before updating firmware yourself</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="source-note">Causes ranked by how often we see them in support cases. Battery replacement depends on the label model.</p>
+
+          <h3>Why is the screen frozen on an old price?</h3>
+          <p>Because e-paper keeps its last image without power. A label that lost its battery or its radio link a week ago still shows last week&rsquo;s price, perfectly clearly. A clean-looking screen tells you nothing about whether the label is online. Check its last-seen time in the console before assuming it is working, and treat any label you cannot account for as a pricing risk until it reports in.</p>
+
+          <h3>Why do labels in freezers and chillers drop out more?</h3>
+          <p>Two reasons that compound. First, cold affects the battery. A typical lithium coin cell of the kind used in many labels is rated by its manufacturer to operate from &minus;30&nbsp;&deg;C to 60&nbsp;&deg;C, but its published capacity and performance figures are measured at 21&nbsp;&deg;C (<a href="https://data.energizer.com/pdfs/cr2450.pdf" target="_blank" rel="noopener">Energizer CR2450 datasheet</a>). A label that is fine in the ambient aisle can reach end of life sooner in a freezer. Second, glass doors, condensation, metal frames and dense frozen stock all sit in the radio path. If freezer labels are your weak spot, ask your supplier for the label&rsquo;s rated operating temperature and battery data at your actual freezer temperature, and consider a gateway with a clear line into the frozen section.</p>
+
+          <h2 id="zone">Why is a whole aisle or zone offline?</h2>
+          <p><strong>A cluster of offline labels that share a location almost always shares a gateway or a radio problem.</strong> Look up which gateway serves those labels before anything else.</p>
+          <ul>
+            <li><span><strong>The gateway for that zone is offline.</strong> If the console shows it down, jump to the <a href="#gateway">gateway section</a>. Labels usually cannot reach a gateway on the other side of the store, so one dead gateway leaves its zone stranded.</span></li>
+            <li><span><strong>Something new is in the way.</strong> A new metal gondola, a refrigerated display, a seasonal stack of bottled water or a mezzanine can block a zone that had good coverage last month. Ask what changed on the floor.</span></li>
+            <li><span><strong>Radio interference.</strong> Many ESL systems, including ours, use the 2.4&nbsp;GHz band, which is shared with Wi-Fi and Bluetooth. Radio silicon vendors document that co-located operation in this band can degrade one or more of the radios involved (<a href="https://docs.silabs.com/coexistence/latest/multiprotocol-wifi-coexistence-fundamentals/" target="_blank" rel="noopener">Silicon Labs, Wi-Fi coexistence fundamentals</a>). If a zone went bad at the same time as new Wi-Fi access points or a channel plan change, tell your supplier which Wi-Fi channels are in use near the ESL gateways.</span></li>
+            <li><span><strong>Too many labels for the window.</strong> A gateway can be online and in range and still not get through its queue in time, especially after a large promotion or a switch to colour labels. Updates arrive late rather than never. This is a capacity question, covered in <a href="esl-labels-per-gateway-capacity.html">how many labels one gateway can support</a>.</span></li>
+          </ul>
+          <p>If the zone is a new problem in an area that always worked, look for a change. If it has always been patchy, the original coverage plan was probably too thin; our <a href="esl-base-station-coverage-calculator.html">coverage planner</a> gives a geometric minimum to compare against.</p>
+
+          <figure>
+            <img src="assets/blog/esl-troubleshooting-fault-chain.svg" alt="Five links from price source to label, with the link most likely to fail for each scope of outage" width="1160" height="600" loading="lazy">
+            <figcaption>How far an outage spreads points to the link that broke. Diagram: AiESL Research.</figcaption>
+          </figure>
+
+          <h2 id="gateway">Why does the ESL gateway show as offline?</h2>
+          <p><strong>A gateway is &ldquo;offline&rdquo; when the server stops hearing from it, and that is usually a network problem rather than a broken gateway.</strong> Work from the physical layer up.</p>
+
+          <div class="article-table-wrap">
+            <table class="article-table">
+              <thead><tr><th>Check</th><th>What goes wrong</th><th>What to do</th></tr></thead>
+              <tbody>
+                <tr><td>Power and cable</td><td>PoE switch port off or overloaded, power adapter unplugged, cable damaged during shelf work</td><td>Confirm the gateway&rsquo;s own lights, the switch port&rsquo;s link light, and swap the cable if in doubt</td></tr>
+                <tr><td>IP address</td><td>The router or DHCP server handed the gateway a different address, or a new router uses a different subnet</td><td>Find the gateway&rsquo;s current address in the router&rsquo;s client list; set a DHCP reservation or static address agreed with your supplier</td></tr>
+                <tr><td>Path to the server</td><td>A firewall or security change blocks the ports the gateway uses</td><td>Get the exact destinations and ports from your supplier and confirm they are allowed</td></tr>
+                <tr><td>Server address</td><td>The server moved to a new machine, virtual machine or IP address, and gateways still point at the old one</td><td>Update the server address in each gateway, or use a DNS name so it only changes in one place</td></tr>
+                <tr><td>The gateway itself</td><td>Rare, but possible after a power surge</td><td>Only after the checks above: try a known-good spare in the same position</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="source-note">Check order: physical layer first, then addressing, then the path to the server. Hardware faults are the least common cause in our experience.</p>
+
+          <h3>Why did the gateway&rsquo;s IP address change?</h3>
+          <p>Because most store networks assign addresses automatically using DHCP, and DHCP allocates an address to a device &ldquo;for a limited period of time&rdquo; and allows the server to assign an address other than the one requested (<a href="https://datatracker.ietf.org/doc/html/rfc2131" target="_blank" rel="noopener">IETF RFC 2131</a>). After a router replacement, a long power cut or a change of internet provider, a gateway can come back on a different address. If anything in the system expects the old one, the gateway is effectively lost. The fix is permanent and simple: give each gateway a reserved address in the router, or a static one, and record it.</p>
+
+          <h3>Where do I enter the gateway&rsquo;s IP address?</h3>
+          <p>In two places, and the question usually means one has been missed. The gateway needs to know the address of the server; and, in many systems, the server needs a record of the gateway. Gateways are typically configured through a local web page or a supplier tool on a PC connected to the same network. If you cannot reach the gateway&rsquo;s web page at all, your PC is probably on a different subnet from the gateway &mdash; check the first three groups of both addresses &mdash; or the gateway has an address you do not know yet. Ask your supplier for the configuration guide for your exact model rather than trying settings at random.</p>
+
+          <h3>Which firewall ports does an ESL gateway need?</h3>
+          <p>Ask your supplier for the exact list &mdash; destination addresses, ports and protocols &mdash; and keep it on file. Many systems have the gateway open outbound connections to the server, so inbound rules are often not needed. Where MQTT is used, the ports registered with IANA are 1883 for MQTT and 8883 for MQTT over TLS (<a href="https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml?search=mqtt" target="_blank" rel="noopener">IANA service name and port registry</a>), but suppliers can configure others, so do not assume. For how MQTT fits into an ESL system generally, see our <a href="esl-integration-pos-erp-api-mqtt-database.html">integration guide</a>.</p>
+
+          <h3>Should I press the reset button?</h3>
+          <p>Not as a first step. On many gateways the reset button returns network settings to factory defaults, which can remove a static IP address or the server address. The label bindings normally live on the server, not in the gateway, so they are not lost &mdash; but the gateway stays offline until someone configures it again. If you do reset, photograph or note the current settings first, and ask your supplier exactly what that model&rsquo;s reset erases. A simple power cycle is the safer first try.</p>
+
+          <h2 id="server">Why is everything offline, or prices not reaching any label?</h2>
+          <p><strong>When every store is affected at once, or labels are online but price changes never arrive, the problem is above the store: the server or the feed into it.</strong></p>
+          <ul>
+            <li><span><strong>The server is down or unreachable.</strong> For a vendor-hosted cloud system, check the supplier&rsquo;s status channel and ask. For an on-premise server, check that the machine is running, that its services started cleanly after the last restart, and that its IP address did not change. A server moved to a new virtual machine or address is a common cause: every gateway is still trying the old one.</span></li>
+            <li><span><strong>Price changes are not arriving.</strong> Labels can be perfectly healthy while nothing new reaches them because the feed from your POS, ERP or file export has stopped. Look at the server&rsquo;s update queue or import log: if no new changes have appeared since a certain time, the break is between your pricing system and the ESL server. Common causes are an expired password, a changed file path or folder, or a field that was renamed in the source system.</span></li>
+            <li><span><strong>Licence, activation or certificate expiry.</strong> Some systems stop accepting connections when a licence lapses or a security certificate expires. These failures tend to be sudden and estate-wide, and they often happen on a date someone could have predicted.</span></li>
+          </ul>
+          <p>Which of these you can fix yourself depends on where the server runs and who holds administrator access. If you are not sure who is responsible for restarting services, renewing certificates or updating the server, that is worth settling before the next outage. We cover the ownership question in <a href="esl-software-cloud-vs-on-premise.html">cloud vs on-premise ESL software</a>.</p>
+
+          <h2 id="after-outage">What should I check after a power cut or network change?</h2>
+          <p><strong>Most store-wide incidents follow an event, and the event tells you what to check.</strong> Labels run on their own batteries and ride through a power cut; everything that connects them does not.</p>
+          <ol>
+            <li><span><strong>Network first.</strong> Is the router up and on the same subnet as before? Is the switch powering the gateways?</span></li>
+            <li><span><strong>Then gateways.</strong> Are they all showing online in the console? If not, check each one&rsquo;s IP address against your records.</span></li>
+            <li><span><strong>Then the server.</strong> If it is on-premise, did it restart cleanly, with all services running? Restarting every service at once on a small machine can overload it; your supplier should tell you whether a start-up order matters.</span></li>
+            <li><span><strong>Then a test update.</strong> Send a price change to a few labels in each zone and confirm they change on the shelf, not only in the console.</span></li>
+            <li><span><strong>Then the offline list.</strong> Anything still offline after the gateways are back is a label-level problem: go to <a href="#single-label">single label</a>.</span></li>
+          </ol>
+          <p>The same sequence applies after planned changes &mdash; a new router, a new internet provider, a firewall upgrade, a server migration. Running it as a checklist the same day catches problems while everyone still remembers what changed.</p>
+
+          <h2 id="before-support">What should I send support to get it fixed faster?</h2>
+          <p><strong>A support request that names the scope, the time and the last change can often be answered in one reply.</strong> One that says &ldquo;the labels are not working&rdquo; starts a long exchange of questions. Include:</p>
+          <div class="article-table-wrap">
+            <table class="article-table">
+              <thead><tr><th>Include</th><th>Why it helps</th></tr></thead>
+              <tbody>
+                <tr><td>Scope: labels, zones, stores affected</td><td>Identifies the link in the chain without any back-and-forth</td></tr>
+                <tr><td>When it started, as precisely as you can</td><td>Lines up with server logs and with any change made at that time</td></tr>
+                <tr><td>What changed recently</td><td>Router, IP addresses, firewall, server move, power cut, new fixtures, firmware</td></tr>
+                <tr><td>Label and gateway IDs, plus a photo of an affected label</td><td>Lets support look up exactly those devices</td></tr>
+                <tr><td>Screenshot of the console status page</td><td>Shows online and offline counts and gateway status at a glance</td></tr>
+                <tr><td>Your remote-access position</td><td>Whether support may connect, through which tool, and who approves it</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The last row is worth deciding before you need it. Many problems on an on-premise server are fixed fastest with a remote session, and arranging one in the middle of an outage, with the person who can approve it unavailable, adds hours. Agree in advance which tool, which account, and who can grant access.</p>
+
+          <h2 id="prevent">How do I stop it happening again?</h2>
+          <p><strong>Most repeat incidents come from the same handful of gaps, and each one is cheap to close.</strong></p>
+          <ul>
+            <li><span><strong>Fixed addresses for gateways and the server.</strong> Use DHCP reservations or static addresses, and keep a list. This alone prevents a large share of store-wide outages after router changes.</span></li>
+            <li><span><strong>A UPS for the gateways, the switch and any on-premise server.</strong> Labels survive power cuts on their own batteries; the infrastructure behind them does not.</span></li>
+            <li><span><strong>An alert on the offline count.</strong> If the console can notify you when offline labels or gateways cross a threshold, turn it on. You want to hear about it from the system, not from a customer at the till.</span></li>
+            <li><span><strong>Change control that includes the ESL system.</strong> Anyone replacing a router, changing a firewall or moving a server should have the ESL network requirements on their checklist.</span></li>
+            <li><span><strong>Battery and replacement tracking.</strong> Keep a small stock of spare labels by size and replace offline ones within days, not at the next audit.</span></li>
+            <li><span><strong>A spare gateway.</strong> For a multi-store estate, one pre-configured spare turns a dead gateway from a multi-day outage into a swap.</span></li>
+          </ul>
+          <p>This is not only an IT tidiness issue. An offline label is a shelf price that no longer follows your system, and shelf-versus-register mismatches are exactly what weights and measures inspectors test for. US inspection data shows roughly one store in four fails the federal price-accuracy standard; we summarise it in <a href="electronic-shelf-labels-pricing-accuracy.html">ESL and pricing accuracy</a>. The benefit of electronic labels depends on them staying connected.</p>
+
+          <h2 id="verdict">The short version</h2>
+          <p>Do not start with the label in your hand. Ask how far the problem spreads: one label, one zone, one store or everything. That single answer points to the label, the gateway, the store network or the server, and saves you testing the four links that are working. Most store-wide outages follow a change &mdash; a power cut, a new router, a server move &mdash; so ask what changed before you ask what broke.</p>
+          <p>If you are evaluating a system rather than fixing one, ask the supplier to show you their offline-label view, their gateway status page and their support process before you buy. You will use them more than any feature in the demo. Our <a href="products.html">product range</a> and <a href="types-of-electronic-shelf-labels.html">guide to ESL types</a> cover the hardware side.</p>
+
+          <h2 id="sources">Sources</h2>
+          <ul class="source-list">
+            <li><a href="https://datatracker.ietf.org/doc/html/rfc2131" target="_blank" rel="noopener">RFC 2131: Dynamic Host Configuration Protocol</a> &mdash; IETF. Addresses are allocated for a limited period (a lease), and a server may assign an address other than the one requested.</li>
+            <li><a href="https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml?search=mqtt" target="_blank" rel="noopener">Service Name and Transport Protocol Port Number Registry</a> &mdash; IANA. Port 1883 registered for mqtt and 8883 for secure-mqtt.</li>
+            <li><a href="https://docs.silabs.com/coexistence/latest/multiprotocol-wifi-coexistence-fundamentals/" target="_blank" rel="noopener">Wi-Fi Coexistence Fundamentals</a> &mdash; Silicon Labs. Wi-Fi, Bluetooth and IEEE 802.15.4 radios share the 2.4&nbsp;GHz band, and co-located operation can degrade one or more of them.</li>
+            <li><a href="https://data.energizer.com/pdfs/cr2450.pdf" target="_blank" rel="noopener">CR2450 lithium coin cell product datasheet</a> &mdash; Energizer. Operating temperature &minus;30&nbsp;&deg;C to 60&nbsp;&deg;C; capacity and performance figures stated at 21&nbsp;&deg;C.</li>
+            <li><a href="https://www.bluetooth.com/specifications/specs/electronic-shelf-label-profile-1-0/" target="_blank" rel="noopener">Electronic Shelf Label Profile 1.0</a> &mdash; Bluetooth SIG. The adopted standard for managing and updating ESLs over Bluetooth, relevant where your system uses Bluetooth rather than a proprietary radio.</li>
+            <li>Triage order, cause rankings and support checklists are based on our own experience supporting retail ESL deployments, not on a published study.</li>
+          </ul>
+
+          <div class="article-share-panel" data-article-share aria-label="Share this article">
+            <div class="article-share-eyebrow">Share this article</div>
+            <p>Send the scope-first triage table, gateway checks and after-outage checklist to your store operations or IT team.</p>
+            <div class="article-share-actions" aria-label="Article sharing options"></div>
+          </div>
+        </div>
+      </article>
+
+      <aside class="article-toc" aria-label="Article contents">
+        <b>In this guide</b>
+        <a href="#scope">Start with the scope</a>
+        <a href="#find-offline">Finding offline labels</a>
+        <a href="#single-label">A single label</a>
+        <a href="#zone">A whole zone</a>
+        <a href="#gateway">Gateway offline</a>
+        <a href="#server">Server &amp; price feed</a>
+        <a href="#after-outage">After a power cut</a>
+        <a href="#before-support">Before calling support</a>
+        <a href="#prevent">Preventing repeats</a>
+        <a href="#verdict">The short version</a>
+        <a href="#sources">Sources</a>
+        <a href="#faq">FAQ</a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="background:var(--bg-soft);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)" data-screen-label="Article esl-troubleshooting — FAQ">
+  <div class="wrap wide">
+    <div class="article">
+      <div class="sec-tag">// FAQ</div>
+      <h2 style="font-size:28px;margin:8px 0 24px">Frequently asked</h2>
+      <div class="faq-list">
+        <div class="faq-item reveal"><button class="faq-q">Why are my electronic shelf labels not updating?<span class="chev">+</span></button><div class="faq-a"><p>Start with how far the problem spreads. If one or two labels are stuck, the cause is almost always at the label: a weak battery, an obstruction, a lost binding or a damaged panel. If one aisle is stuck, look at the gateway serving that zone. If a whole store is stuck, look at the store network and its gateways. If every store is stuck, or price changes never reach any label, look at the ESL server and the feed from your POS or ERP. The scope tells you which link to test first.</p></div></div>
+        <div class="faq-item reveal"><button class="faq-q">How do I find out which ESL tags are offline?<span class="chev">+</span></button><div class="faq-a"><p>Use the management console rather than walking the aisles. An ESL system should be able to list every label with its online status and the last time it reported to a gateway, and let you filter or export the ones that have not reported recently. Sorting offline labels by gateway or location usually shows straight away whether the problem is scattered, which points to individual labels, or clustered, which points to a gateway or a zone.</p></div></div>
+        <div class="faq-item reveal"><button class="faq-q">Why does my ESL gateway show as offline?<span class="chev">+</span></button><div class="faq-a"><p>A gateway shows offline when the server stops hearing from it. The common causes are loss of power or Ethernet, a changed IP address after a router replacement or DHCP lease change, a firewall rule blocking the ports the gateway uses to reach the server, or a server address that changed after the server was moved. Check power and the network link first, then confirm the gateway's current IP address and whether it can reach the server address it is configured to use.</p></div></div>
+        <div class="faq-item reveal"><button class="faq-q">What happens if I press the reset button on an ESL gateway?<span class="chev">+</span></button><div class="faq-a"><p>On many gateways a reset returns the network settings to factory defaults, which can remove a static IP address or the server address the gateway was configured with. The labels and their bindings are normally held on the server, not the gateway, but the gateway will stay offline until it is configured again. Before resetting, record the current network settings and ask your supplier exactly what that model's reset erases.</p></div></div>
+        <div class="faq-item reveal"><button class="faq-q">Why is an ESL screen frozen on an old price?<span class="chev">+</span></button><div class="faq-a"><p>An e-paper label keeps showing its last image without using power, so a screen that looks normal is not proof that the label is online. A label stuck on an old price has not received or not finished its latest update. Check its last-seen time and battery status in the console, then resend the update. If the panel shows lines, partial images or blank areas after a successful update, the display itself may be damaged and the label should be replaced.</p></div></div>
+        <div class="faq-item reveal"><button class="faq-q">Do electronic shelf labels go offline after a power cut?<span class="chev">+</span></button><div class="faq-a"><p>The labels run on their own batteries and are not affected, but gateways, switches, routers and an on-premise server are. If they restart in the wrong order, or a gateway receives a different IP address when the router comes back, labels can stay offline after power returns. Putting the gateways, the network switch and any on-premise server on a UPS, and giving gateways fixed or reserved IP addresses, prevents most of these incidents.</p></div></div>
+        <div class="faq-item reveal"><button class="faq-q">Which firewall ports do ESL gateways need?<span class="chev">+</span></button><div class="faq-a"><p>It depends on the system, so ask your supplier for the exact list of destination addresses, ports and protocols. Many systems use outbound connections from the gateway to the server. Where MQTT is used, the IANA-registered ports are 1883 for MQTT and 8883 for MQTT over TLS, but suppliers can and do use others. Allow only what is documented, and record it so the rule survives the next firewall change.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-screen-label="Article esl-troubleshooting — Related">
+  <div class="wrap wide">
+    <div class="sec-head reveal" style="margin-bottom:24px"><div class="sec-tag">// KEEP READING</div><h2>Related articles</h2></div>
+    <div class="related-grid">
+      <a class="res-card reveal" href="esl-labels-per-gateway-capacity.html"><div class="res-kind">DEPLOYMENT PLANNING</div><h3>How Many ESL Can One Gateway Support?</h3><p>When updates arrive late rather than never &mdash; the capacity side of a slow zone.</p><span class="res-link">Read article &rarr;</span></a>
+      <a class="res-card reveal" href="esl-integration-pos-erp-api-mqtt-database.html"><div class="res-kind">INTEGRATION</div><h3>ESL Integration With POS and ERP</h3><p>Where price changes come from, and what to check when they stop arriving.</p><span class="res-link">Read article &rarr;</span></a>
+      <a class="res-card reveal" href="esl-software-cloud-vs-on-premise.html"><div class="res-kind">PLATFORM &amp; DEPLOYMENT</div><h3>ESL Software: Cloud vs Your Own Server</h3><p>Who restarts the server, renews certificates and gets remote access when it fails.</p><span class="res-link">Read article &rarr;</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap wide">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <div class="logo"><img src="assets/brand/icon-master.svg" alt="" class="logo-mark" width="40" height="40"><span class="logo-type">Ai<span>ESL</span></span></div>
+        <p>The AI-native open platform for retail shelf operations. Dynamic pricing, shelf monitoring and open middleware trusted in 30+ countries.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Platform</h4>
+        <a href="index.html#platform">AI Dynamic Pricing</a>
+        <a href="index.html#platform">Shelf Monitoring</a>
+        <a href="index.html#diff">Open Middleware</a>
+        <a href="products.html">Products</a>
+      </div>
+      <div class="foot-col">
+        <h4>Resources</h4>
+        <a href="Resources.html">Resources hub</a>
+        <a href="blog.html">Insights &amp; Blog</a>
+        <a href="esl-roi-calculator.html">ROI calculator</a>
+        <a href="esl-base-station-coverage-calculator.html">Coverage planner</a>
+      </div>
+      <div class="foot-col">
+        <h4>Contact</h4>
+        <div class="foot-contact">
+          Building A1, Yuexiu iPARK Yuegang Zhigu, Nansha District, Guangzhou, Guangdong Province, China
+          <b>Email</b><a href="mailto:info@panpantechnology.com">info@panpantechnology.com</a>
+          <b>Phone</b><a href="tel:+8613925118851">+86-13925118851</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-brand-row" aria-label="PanPanTech Group brands">
+      <span><a href="https://www.panpantechnology.com" target="_blank" rel="noopener">PanPanTech&reg;</a> &mdash; Group Site</span>
+      <span><a href="https://www.aieinksmart.com" target="_blank" rel="noopener">AiEInkSmart&trade;</a> &mdash; Electronic Shelf Labels</span>
+      <span><a href="https://www.pyroglaux.com" target="_blank" rel="noopener">Pyroglaux&reg;</a> &mdash; Footfall Analytics</span>
+      <span><a href="https://www.einksmart.com" target="_blank" rel="noopener">EinkSmart&trade;</a> &mdash; E-Ink Art Displays</span>
+    </div>
+    <div class="foot-bot">
+      <span>&copy; 2026 AiESL&trade; | The Retail Data Platform of PanPanTech&reg; | Guangzhou PanPanTech Co., Ltd. All Rights Reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div id="formStage">
+      <div class="modal-head">
+        <button class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
+        <h3>Get a Custom Quote</h3>
+        <p>Tell us about your store network &mdash; we'll send tailored pricing and a free ROI assessment within one business day.</p>
+      </div>
+      <div class="modal-body">
+        <form id="quoteForm" novalidate>
+          <div class="form-row">
+            <div class="form-field"><label>Full name <span class="req">*</span></label><input type="text" name="name" id="f-name"><div class="form-err" id="e-name">Please enter your name</div></div>
+            <div class="form-field"><label>Work email <span class="req">*</span></label><input type="email" name="email" id="f-email"><div class="form-err" id="e-email">Please enter a valid email</div></div>
+          </div>
+          <div class="form-row">
+            <div class="form-field"><label>Company <span class="req">*</span></label><input type="text" name="company" id="f-company"><div class="form-err" id="e-company">Please enter your company</div></div>
+            <div class="form-field"><label>Country</label><input type="text" name="country" id="f-country" placeholder="e.g. Germany"></div>
+          </div>
+          <div class="form-field"><label>What are you trying to solve?</label><textarea name="message" id="f-message" placeholder="Tell us about your current setup, timeline, or any specific requirements..."></textarea></div>
+          <button type="submit" class="btn btn-primary">Send my request</button>
+          <p style="font-size:11px;color:var(--ink-dim);margin-top:12px;text-align:center">We reply within one business day. No spam, ever.</p>
+        </form>
+      </div>
+    </div>
+    <div id="successStage" style="display:none">
+      <div class="form-success">
+        <div class="ok-ic">&#10003;</div>
+        <h3>Request received</h3>
+        <p>Thanks &mdash; our retail solutions team will get back to you within one business day with tailored pricing and a free ROI assessment.</p>
+        <button class="btn btn-ghost" onclick="closeModal()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

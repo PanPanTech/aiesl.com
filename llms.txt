@@ -43,6 +43,8 @@
 
 - Electronic Shelf Label Market Size 2026 (six analyst estimates compared, vendor-revenue cross-check, RUNTO unit shipments, US/North America market, 2026 outlook): https://www.aiesl.com/electronic-shelf-label-market-size.html
 
+- ESL Troubleshooting: Offline Tags, Frozen Screens and Unreachable Gateways (scope-first triage, gateway IP/DHCP and firewall checks, after-outage checklist): https://www.aiesl.com/esl-troubleshooting-offline-tags.html
+
 ## Interactive Tools
 
 - ESL ROI Calculator (payback period and 3-year net savings; conservative labour-only model, all assumptions published): https://www.aiesl.com/esl-roi-calculator.html
