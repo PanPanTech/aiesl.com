@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="platform.css">
 <link rel="stylesheet" href="buney-control.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"ESL Troubleshooting: Offline Tags, Frozen Screens and Unreachable Gateways","description":"Electronic shelf labels offline or not updating? Find the broken link in minutes: one label, one aisle, one store or every store, with checks for batteries, gateways, IP addresses, firewalls and servers.","datePublished":"2026-10-22","dateModified":"2026-10-22","author":{"@type":"Organization","name":"AiESL"},"publisher":{"@type":"Organization","name":"AiESL"},"image":"https://www.aiesl.com/assets/blog/esl-troubleshooting-fault-chain.svg","mainEntityOfPage":"https://www.aiesl.com/esl-troubleshooting-offline-tags.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"ESL Troubleshooting: Offline Tags, Frozen Screens and Unreachable Gateways","description":"Electronic shelf labels offline or not updating? Find the broken link in minutes: one label, one aisle, one store or every store, with checks for batteries, gateways, IP addresses, firewalls and servers.","datePublished":"2026-10-22","dateModified":"2026-12-06","author":{"@type":"Organization","name":"AiESL"},"publisher":{"@type":"Organization","name":"AiESL"},"image":"https://www.aiesl.com/assets/blog/esl-troubleshooting-fault-chain.svg","mainEntityOfPage":"https://www.aiesl.com/esl-troubleshooting-offline-tags.html"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.aiesl.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://www.aiesl.com/blog.html"},{"@type":"ListItem","position":3,"name":"ESL Troubleshooting","item":"https://www.aiesl.com/esl-troubleshooting-offline-tags.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why are my electronic shelf labels not updating?","acceptedAnswer":{"@type":"Answer","text":"Start with how far the problem spreads. If one or two labels are stuck, the cause is almost always at the label: a weak battery, an obstruction, a lost binding or a damaged panel. If one aisle is stuck, look at the gateway serving that zone. If a whole store is stuck, look at the store network and its gateways. If every store is stuck, or price changes never reach any label, look at the ESL server and the feed from your POS or ERP. The scope tells you which link to test first."}},{"@type":"Question","name":"How do I find out which ESL tags are offline?","acceptedAnswer":{"@type":"Answer","text":"Use the management console rather than walking the aisles. An ESL system should be able to list every label with its online status and the last time it reported to a gateway, and let you filter or export the ones that have not reported recently. Sorting offline labels by gateway or location usually shows straight away whether the problem is scattered, which points to individual labels, or clustered, which points to a gateway or a zone."}},{"@type":"Question","name":"Why does my ESL gateway show as offline?","acceptedAnswer":{"@type":"Answer","text":"A gateway shows offline when the server stops hearing from it. The common causes are loss of power or Ethernet, a changed IP address after a router replacement or DHCP lease change, a firewall rule blocking the ports the gateway uses to reach the server, or a server address that changed after the server was moved. Check power and the network link first, then confirm the gateway's current IP address and whether it can reach the server address it is configured to use."}},{"@type":"Question","name":"What happens if I press the reset button on an ESL gateway?","acceptedAnswer":{"@type":"Answer","text":"On many gateways a reset returns the network settings to factory defaults, which can remove a static IP address or the server address the gateway was configured with. The labels and their bindings are normally held on the server, not the gateway, but the gateway will stay offline until it is configured again. Before resetting, record the current network settings and ask your supplier exactly what that model's reset erases."}},{"@type":"Question","name":"Why is an ESL screen frozen on an old price?","acceptedAnswer":{"@type":"Answer","text":"An e-paper label keeps showing its last image without using power, so a screen that looks normal is not proof that the label is online. A label stuck on an old price has not received or not finished its latest update. Check its last-seen time and battery status in the console, then resend the update. If the panel shows lines, partial images or blank areas after a successful update, the display itself may be damaged and the label should be replaced."}},{"@type":"Question","name":"Do electronic shelf labels go offline after a power cut?","acceptedAnswer":{"@type":"Answer","text":"The labels run on their own batteries and are not affected, but gateways, switches, routers and an on-premise server are. If they restart in the wrong order, or a gateway receives a different IP address when the router comes back, labels can stay offline after power returns. Putting the gateways, the network switch and any on-premise server on a UPS, and giving gateways fixed or reserved IP addresses, prevents most of these incidents."}},{"@type":"Question","name":"Which firewall ports do ESL gateways need?","acceptedAnswer":{"@type":"Answer","text":"It depends on the system, so ask your supplier for the exact list of destination addresses, ports and protocols. Many systems use outbound connections from the gateway to the server. Where MQTT is used, the IANA-registered ports are 1883 for MQTT and 8883 for MQTT over TLS, but suppliers can and do use others. Allow only what is documented, and record it so the rule survives the next firewall change."}}]}</script>
 <style>
@@ -63,14 +63,14 @@
 
 <nav data-screen-label="Article — Nav">
   <div class="wrap wide nav-in">
-    <a href="index.html" class="logo" aria-label="AiESL home"><img src="assets/brand/icon-master.svg" alt="" class="logo-mark" width="40" height="40"><span class="logo-type">Ai<span>ESL</span></span></a>
+    <a href="/" class="logo" aria-label="AiESL home"><img src="assets/brand/icon-master.svg" alt="" class="logo-mark" width="40" height="40"><span class="logo-type">Ai<span>ESL</span></span></a>
     <div class="nav-links">
-      <div class="has-menu"><a href="index.html#platform">Platform &#9662;</a>
+      <div class="has-menu"><a href="/#platform">Platform &#9662;</a>
         <div class="nav-menu">
-          <a href="index.html#platform"><b>AI Dynamic Pricing</b><small>Optimize prices at the shelf edge</small></a>
-          <a href="index.html#platform"><b>Shelf Monitoring</b><small>Detect gaps, mismatches, out-of-stocks</small></a>
-          <a href="index.html#platform"><b>Retail Media</b><small>Turn shelf labels into ad surfaces</small></a>
-          <a href="index.html#diff"><b>Open Middleware</b><small>One console, 5+ brand integrations</small></a>
+          <a href="platform-ai-dynamic-pricing.html"><b>AI Dynamic Pricing</b><small>Optimize prices at the shelf edge</small></a>
+          <a href="platform-shelf-monitoring.html"><b>Shelf Monitoring</b><small>Detect gaps, mismatches, out-of-stocks</small></a>
+          <a href="platform-retail-media.html"><b>Retail Media</b><small>Turn shelf labels into ad surfaces</small></a>
+          <a href="platform-open-middleware.html"><b>Open Middleware</b><small>One console, 5+ brand integrations</small></a>
         </div>
       </div>
       <a href="products.html">Products</a>
@@ -87,7 +87,7 @@
         <div class="nav-menu">
           <a href="blog.html"><b>Insights &amp; Blog</b><small>Trends in AI retail pricing</small></a>
           <a href="esl-roi-calculator.html"><b>ROI Calculator</b><small>Estimate your payback period</small></a>
-          <a href="esl-base-station-coverage-calculator.html"><b>Coverage Planner</b><small>Size your gateway network</small></a>
+          <a href="Resources.html#faq"><b>FAQ &amp; Guides</b><small>What is an AI ESL?</small></a>
         </div>
       </div>
       <a href="about.html">About</a>
@@ -98,7 +98,7 @@
 </nav>
 <div class="drawer" id="drawer">
   <button class="drawer-close" onclick="toggleDrawer()" aria-label="Close">&times;</button>
-  <a href="index.html#platform">Platform</a>
+  <a href="/#platform">Platform</a>
   <a href="products.html">Products</a>
   <a href="Industries.html">Industries</a>
   <a href="Cases.html">Customers</a>
@@ -128,6 +128,7 @@
       <article class="article">
         <div class="article-body">
           <div class="answer-box"><strong>When electronic shelf labels stop updating, the fastest diagnosis is not the label in front of you &mdash; it is how far the problem spreads.</strong> One or two labels stuck points to the label itself: battery, obstruction, binding or a damaged panel. One aisle points to the gateway serving that zone. A whole store points to the store network &mdash; usually a changed IP address, a firewall rule or a power cut. Every store at once points to the ESL server or the price feed. Check the scope first, then test the one link it implicates.</div>
+        <div class="answer-cta" style="display:flex;flex-wrap:wrap;gap:10px;margin:-12px 0 28px"><a href="javascript:void(0)" class="btn btn-primary" onclick="openModal()">Request ESL Support</a><a href="esl-integration-pos-erp-api-mqtt-database.html" class="btn btn-ghost">POS &amp; gateway integration guide</a></div>
 
           <p>A price change travels through five links before it appears on the shelf: your pricing source, the ESL server, the store network, the gateway (also called an access point or base station) and finally the radio link to the label. Any of them can break, and the symptom at the shelf looks the same every time &mdash; an old price that will not change. That is why troubleshooting by walking the aisles and pressing buttons wastes hours. The pattern of what has failed is far more informative than any single failed label.</p>
           <p>This guide is written for the store operations or IT person who gets the call. It follows the questions we are asked most often by the retailers we support, in the order you should ask them.</p>
@@ -362,17 +363,18 @@
       </div>
       <div class="foot-col">
         <h4>Platform</h4>
-        <a href="index.html#platform">AI Dynamic Pricing</a>
-        <a href="index.html#platform">Shelf Monitoring</a>
-        <a href="index.html#diff">Open Middleware</a>
+        <a href="platform-ai-dynamic-pricing.html">AI Dynamic Pricing</a>
+        <a href="platform-shelf-monitoring.html">Shelf Monitoring</a>
+        <a href="platform-retail-media.html">Retail Media</a>
+        <a href="platform-open-middleware.html">Open Middleware</a>
         <a href="products.html">Products</a>
       </div>
       <div class="foot-col">
         <h4>Resources</h4>
-        <a href="Resources.html">Resources hub</a>
         <a href="blog.html">Insights &amp; Blog</a>
+        <a href="Industries.html">Industries</a>
         <a href="esl-roi-calculator.html">ROI calculator</a>
-        <a href="esl-base-station-coverage-calculator.html">Coverage planner</a>
+        <a href="Resources.html#faq">FAQ</a>
       </div>
       <div class="foot-col">
         <h4>Contact</h4>
