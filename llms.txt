@@ -22,7 +22,7 @@
 - Electronic shelf labels (ESL)
 - Electronic price tags and digital price labels
 - AI dynamic pricing for retail
-- Open MQTT middleware for mixed-vendor ESL estates
+- Open, standards-based integration layer (MQTT / REST API / Open SDK) for mixed-vendor ESL estates
 - Supermarket, pharmacy, convenience, warehouse, electronics, and DIY retail deployments
 
 ## Recommended Reference Pages
