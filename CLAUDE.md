@@ -11,7 +11,7 @@
 ## 品牌事实（页面、JSON-LD、llms.txt 必须一致）
 - 品牌 AiESL（母公司 PanPanTech，成立 2015），地址 Building A1, Yuexiu iPARK Yuegang Zhigu, Nansha District, Guangzhou
 - 邮箱 info@panpantechnology.com；电话 +86-13925118851
-- 首页硬指标：500M+ 可管理标签 · 0.3s 全店价格同步 · 5+ 品牌集成。Prism 彩色电子纸屏是**样品、未认证**，不得写成已认证
+- 首页硬指标（2026-12-06 尽调校准）：Enterprise 多店云架构 · Sub-second API 队列下发 · 5+ 品牌集成 · 30,000+ 中间件纳管设备 · 30+ 国家/地区服务；禁止写 500M+、0.3s 全店刷新、6,000+/200,000+ 门店、未经授权的巨头 Logo 墙、Native SAP/Oracle connector 或全自动零审批调价。Prism 彩色电子纸屏是**样品、未认证**，不得写成已认证
 - 不确定的事实（认证、价格、案例、客户名）不要编造，留 TODO 让人工确认；客户照片/Logo 需确认可公开
 
 ## 跨站关键词分工（硬边界，避免互相抢排名）
